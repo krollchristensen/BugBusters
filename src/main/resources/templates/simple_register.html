@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Simpel registrering</title>
+</head>
+<body>
+
+<h1>Simpel registrering</h1>
+
+<form th:action="@{/simple_register/success}" th:object="${user}" method="post">
+    <div>
+        <label for="username">Brugernavn</label>
+        <input type="text" id="username" th:field="*{username}">
+    </div>
+
+    <div>
+        <label for="email">Email</label>
+        <input type="text" id="email" th:field="*{email}">
+    </div>
+
+    <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" th:field="*{password}">
+    </div>
+
+    <div>
+        <button type="submit">Registrer</button>
+    </div>
+</form>
+
+<p>
+    <a th:href="@{/}">Tilbage til forsiden</a>
+</p>
+
+</body>
+</html>
